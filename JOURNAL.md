@@ -692,3 +692,26 @@ Pendant le dépôt des cartes sur R2 (environ 5 heures chez Benjamin).
 **Reste à confirmer.** 31 numéros que les fiches ne citent pas. Exemples : police, ambulance et pompiers en Thaïlande (la fiche ne donne que la police touristique, 1155) ; aucun numéro pour l'Algérie et le Pérou.
 
 **Outil.** `outils/verifier_numeros_voyage.py` refait la vérification. À relancer avant chaque version publique.
+
+## 2026-11-29 : ambassades et consulats de France (mode Voyage)
+
+**Sources.**
+- Fichier « Coordonnées des représentations diplomatiques » du ministère (data.gouv.fr, Licence Ouverte), qui date du 08/12/2020 : 327 postes, avec leur position GPS.
+- Fiches Conseils aux voyageurs actuelles (rubrique « contacts utiles »).
+
+**Méthode.** La liste, les adresses et les téléphones viennent des fiches actuelles. Le fichier de 2020 ne sert qu'à la position. Exemples de ce que cette méthode a corrigé :
+- Maurice : l'ambassade a déménagé de Port-Louis à Moka ;
+- Andorre et Maurice : les standards sont passés à des numéros français en +33 ;
+- Washington : le numéro est tronqué sur la fiche elle-même, donc l'ancien numéro complet est repris et marqué « À confirmer » ;
+- Syrie, Libye : postes fermés, donc écartés.
+
+**Résultat.** 346 postes, dont 327 recoupés. L'application :
+- liste l'ambassade et les consulats du pays choisi, triés par distance depuis la position de la personne ;
+- propose l'appel au standard et à la permanence d'urgence, le courriel et le site ;
+- ouvre l'itinéraire dans Plans, par l'adresse quand la position est douteuse.
+
+C'est **gratuit**, car ça protège. 88 tests réussis.
+
+**Avocat du diable.**
+- La carte hors ligne ne couvre que la France : à l'étranger, c'est une liste, pas une carte. Plans d'Apple sait garder des cartes hors ligne, et l'application le conseille.
+- Le site du ministère bloque les visites trop rapprochées : une requête toutes les 3 secondes, et 11 fiches restent inaccessibles aux robots.

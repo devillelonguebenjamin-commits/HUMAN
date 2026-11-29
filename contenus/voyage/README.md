@@ -28,6 +28,8 @@ Fabriqué par `outils/construire_ambassades.py`, à relancer chaque année ou av
 - **Liste, adresses, téléphones, sites** : fiches Conseils aux voyageurs actuelles (diplomatie.gouv.fr, rubrique « contacts utiles »). Un poste absent de la fiche, donc fermé, n'est pas repris.
 - **Positions GPS** : fichier « Coordonnées des représentations diplomatiques » du ministère (data.gouv.fr, Licence Ouverte, 08/12/2020). Si l'adresse a changé depuis, la position est marquée « approchée », et l'itinéraire dans Plans se fait par l'adresse.
 - **Permanence d'urgence et courriel** : fichier de 2020, à vérifier.
-- Quelques fiches refusent l'accès aux robots (« Accès refusé ») : pour ces pays, les données de 2020 sont gardées et l'application affiche « non recoupées ».
+- Quelques fiches refusent l'accès aux robots (« Accès refusé », 11 pays au 29/11/2026 : Argentine, Autriche, Algérie, Équateur, Guinée-Bissau, Iran, Libye, Mozambique, Nigéria, Papouasie-Nouvelle-Guinée, Soudan du Sud). Pour ces pays, les données de 2020 sont gardées et l'application affiche « non recoupées ».
+- Écartés : Afghanistan, Niger et Soudan (postes fermés ou suspendus [MEMOIRE, fiches inaccessibles]), Syrie (postes marqués « fermés »), Taïwan (bureau, pas d'ambassade).
+- Bilan du 29/11/2026 : 346 représentations, dont 327 recoupées avec la fiche actuelle ; 57 positions « approchées » (adresse changée depuis 2020).
 
 La carte hors ligne de SIJAMAIS ne couvre que la France : à l'étranger, les représentations sont listées et triées par distance, et l'itinéraire s'ouvre dans Plans d'Apple. Plans sait garder des cartes hors ligne depuis iOS 17.

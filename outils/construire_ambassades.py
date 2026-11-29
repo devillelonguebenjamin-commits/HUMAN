@@ -29,6 +29,9 @@ SOURCE = "https://static.data.gouv.fr/resources/coordonnees-des-representations-
 FICHE = "https://www.diplomatie.gouv.fr/fr/information-par-pays/{}/conseils-aux-voyageurs-contacts-utiles"
 SLUGS_SPECIAUX = {"ca": "canada", "ilps": "israel-palestine", "mk": "macedoine-du-nord"}
 AGENT = {"User-Agent": "Mozilla/5.0 (SIJAMAIS, mise a jour annuelle)"}
+# Fiches inaccessibles aux robots et postes fermés ou suspendus : on ne reprend pas les données de 2020 [MEMOIRE, à vérifier] :
+# Afghanistan (ambassade fermée en août 2021), Niger (fermée en janvier 2024), Soudan (activités suspendues en avril 2023).
+EXCLUS = {"af", "ne", "sd"}
 
 
 def lire(url: str) -> str:
@@ -138,6 +141,9 @@ def main() -> None:
             continue
         h = fiche(SLUGS_SPECIAUX.get(iso, slug(pays)))
         anciens = [x for x in liste if "FERM" not in x.get("nom", "").upper()]
+        if h is None and iso in EXCLUS:
+            bilan["pays_sans_poste"].append(pays + " (poste fermé ou suspendu)")
+            continue
         if h is None:
             # Fiche inaccessible : on garde le fichier de 2020, signalé comme non recoupé.
             bilan["pays_inaccessibles"].append(pays)
@@ -145,7 +151,7 @@ def main() -> None:
                 sortie.setdefault(code, []).append(entree(x, None))
                 bilan["non_recoupees"] += 1
             continue
-        actuelles = [c for c in cartes(h) if utile(c["nom"])]
+        actuelles = [c for c in cartes(h) if utile(c["nom"]) and "FERM" not in sans_accents(c["nom"]).upper()]
         if not actuelles:
             bilan["pays_sans_poste"].append(pays)
             continue
@@ -154,7 +160,13 @@ def main() -> None:
                       or next((x for x in anciens if c["ville"] and sans_accents(c["ville"]) in sans_accents(x.get("ville", "") + " " + x.get("nom", ""))
                                and genre(c["nom"]).split()[0] == (x.get("type") or "").split("_")[0]), None)
                       or next((x for x in anciens if c["ville"] and sans_accents(c["ville"]) in sans_accents(x.get("ville", "") + " " + x.get("nom", ""))), None))
+            approx = False
+            if ancien is None and genre(c["nom"]) == "ambassade":
+                # L'ambassade a changé de ville (ex. Maurice : Port-Louis puis Moka) : position de l'ancienne, approchée.
+                ancien, approx = next((x for x in anciens if x.get("type") == "ambassade"), None), True
             sortie.setdefault(code, []).append(entree(ancien, c))
+            if approx:
+                sortie[code][-1]["positionApprochee"] = True
             bilan["recoupees"] += 1
             bilan["tel_fiche" if c["telephone"] else "tel_ancien"] += 1
             if sortie[code][-1]["positionApprochee"]:
@@ -173,10 +185,16 @@ def entree(ancien: dict | None, actuelle: dict | None) -> dict:
     """Fusion : la fiche actuelle fait foi (nom, adresse, téléphone, site) ; le fichier de 2020 donne la position GPS."""
     a = ancien or {}
     if actuelle:
-        nom, ville = actuelle["nom"], actuelle["ville"]
+        nom, ville = actuelle["nom"], actuelle["ville"] or a.get("ville", "")
         adresse = " ".join(x for x in (actuelle["rue"], actuelle["cp"]) if x)
-        tel = actuelle["telephone"] or propre(a.get("téléphone", "")).split(" ou ")[0]
-        verifie = bool(actuelle["telephone"])
+        tel_fiche = re.sub(r"^\s*T[ée]l\s*:?\s*", "", actuelle["telephone"]).strip()
+        if len(chiffres(tel_fiche)) < 9:  # numéro tronqué sur la fiche : on garde l'ancien, à confirmer
+            tel_fiche = ""
+        tel_ancien = propre(a.get("téléphone", "")).split(" ou ")[0]
+        if tel_fiche and len(chiffres(tel_ancien)) > len(chiffres(tel_fiche)) and chiffres(tel_ancien).startswith(chiffres(tel_fiche)):
+            tel_fiche = ""  # numéro tronqué sur la fiche (ex. Washington) : l'ancien, complet, à confirmer
+        tel = tel_fiche or tel_ancien
+        verifie = bool(tel_fiche)
         site = actuelle["site"] or propre(a.get("url", ""))
         # Position douteuse si l'adresse a changé depuis 2020 (aucun mot commun), ou sans correspondance.
         approchee = not ancien or not (mots(actuelle["rue"]) & mots(a.get("adresse", "")))
