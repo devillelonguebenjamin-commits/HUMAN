@@ -21,3 +21,13 @@ Fabriqué par `outils/construire_voyage.py` (28/11/2026). Le script écrit `voya
 - Un numéro d'urgence faux est pire que pas de numéro : tant qu'un pays n'est pas vérifié, l'application le dit, et le bouton « Conseils aux voyageurs » reste visible.
 - La vérification a trouvé une erreur de mémoire : la police de Madagascar est le 17, pas le 117. Et des précisions : à Andorre, urgences médicales au 116 ; en Turquie, police 155 ; à Maurice, pompiers 995 ou 115. Le premier numéro affiché est désormais, partout où c'est possible, un numéro confirmé par la fiche.
 - Une traduction approximative dans une urgence médicale peut tromper un soignant : relecture native obligatoire avant la sortie publique.
+
+## Ambassades et consulats (`ambassades_v1.json`)
+
+Fabriqué par `outils/construire_ambassades.py`, à relancer chaque année ou avant une version publique.
+- **Liste, adresses, téléphones, sites** : fiches Conseils aux voyageurs actuelles (diplomatie.gouv.fr, rubrique « contacts utiles »). Un poste absent de la fiche, donc fermé, n'est pas repris.
+- **Positions GPS** : fichier « Coordonnées des représentations diplomatiques » du ministère (data.gouv.fr, Licence Ouverte, 08/12/2020). Si l'adresse a changé depuis, la position est marquée « approchée », et l'itinéraire dans Plans se fait par l'adresse.
+- **Permanence d'urgence et courriel** : fichier de 2020, à vérifier.
+- Quelques fiches refusent l'accès aux robots (« Accès refusé ») : pour ces pays, les données de 2020 sont gardées et l'application affiche « non recoupées ».
+
+La carte hors ligne de SIJAMAIS ne couvre que la France : à l'étranger, les représentations sont listées et triées par distance, et l'itinéraire s'ouvre dans Plans d'Apple. Plans sait garder des cartes hors ligne depuis iOS 17.

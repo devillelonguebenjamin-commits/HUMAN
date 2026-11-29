@@ -22,6 +22,7 @@ struct VoyageView: View {
                 }
                 if let p = v.pays(codePays) {
                     NumerosPays(pays: p, avertissement: v.avertissement)
+                    SectionAmbassades(code: p.code, nomPays: p.nom)
                 } else {
                     Section {
                         Label("Dans toute l'Union européenne : 112", systemImage: "phone.fill").font(.headline).foregroundStyle(Charte.secours)
@@ -346,5 +347,107 @@ private struct FicheSanteView: View {
             .navigationTitle("Fiche santé")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fermer") { fermer() } } }
         }
+    }
+}
+
+/// Ambassade et consulats de France du pays choisi, et la représentation la plus proche de soi.
+private struct SectionAmbassades: View {
+    @Environment(AppModel.self) private var modele
+    let code: String
+    let nomPays: String
+    @State private var localisateur = Localisateur()
+
+    var body: some View {
+        let liste = modele.ambassades?.representations(code) ?? []
+        Section {
+            if liste.isEmpty {
+                Text("Pas de représentation française en activité dans ce pays d'après le ministère. Consultez la fiche Conseils aux voyageurs.")
+                    .font(.footnote)
+            }
+            ForEach(trier(liste)) { r in
+                NavigationLink { RepresentationView(representation: r) } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(r.type == "ambassade" ? "Ambassade, \(r.ville)" : "\(r.type.capitalized), \(r.ville)").font(.subheadline.bold())
+                        if let pos = localisateur.position, let d = r.distance(latitude: pos.latitude, longitude: pos.longitude) {
+                            Text(Self.km(d)).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+            if !liste.isEmpty, localisateur.position == nil {
+                Button { localisateur.localiser() } label: { Label("Trier par distance depuis ma position", systemImage: "location.fill") }
+            }
+        } header: {
+            Text("Ambassade et consulats de France")
+        } footer: {
+            Text("Source : ministère de l'Europe et des Affaires étrangères. En cas d'urgence grave (arrestation, accident, agression, décès), le consulat peut vous aider.")
+        }
+    }
+
+    private func trier(_ l: [Ambassades.Representation]) -> [Ambassades.Representation] {
+        guard let pos = localisateur.position else { return l }
+        return l.sorted { ($0.distance(latitude: pos.latitude, longitude: pos.longitude) ?? .infinity) < ($1.distance(latitude: pos.latitude, longitude: pos.longitude) ?? .infinity) }
+    }
+
+    static func km(_ d: Double) -> String {
+        d < 1 ? "à moins d'un kilomètre" : "à \(Int(d.rounded())) km"
+    }
+}
+
+private struct RepresentationView: View {
+    let representation: Ambassades.Representation
+
+    var body: some View {
+        let r = representation
+        List {
+            Section {
+                Text(r.nom).font(.headline)
+                if !r.adresse.isEmpty { Text("\(r.adresse)\n\(r.ville)").textSelection(.enabled) }
+                if !r.recoupee {
+                    Label("Coordonnées de 2020, non recoupées avec la fiche actuelle du ministère. Vérifiez sur diplomatie.gouv.fr.", systemImage: "exclamationmark.triangle")
+                        .font(.footnote).foregroundStyle(.orange)
+                }
+                if let q = r.destinationPlans.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+                   let u = URL(string: "https://maps.apple.com/?daddr=\(q)") {
+                    Link(destination: u) { Label("Itinéraire dans Plans", systemImage: "arrow.triangle.turn.up.right.diamond.fill") }
+                }
+            } footer: {
+                Text("Astuce : avant de partir, téléchargez la carte de la ville dans Plans (cartes hors ligne) pour retrouver cette adresse sans réseau.")
+            }
+            Section("Joindre") {
+                if !r.telephone.isEmpty, let u = URL(string: "tel:\(Ambassades.Representation.composer(r.telephone))") {
+                    Link(destination: u) {
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text("Standard")
+                                if !r.telephoneVerifie { Text("À confirmer").font(.caption2.bold()).foregroundStyle(.orange) }
+                            }
+                            Spacer()
+                            Text(r.telephone).monospacedDigit()
+                        }
+                    }
+                }
+                if !r.urgence.isEmpty, let u = URL(string: "tel:\(Ambassades.Representation.composer(r.urgence))") {
+                    Link(destination: u) {
+                        HStack {
+                            Text("Permanence d'urgence").foregroundStyle(Charte.secours)
+                            Spacer()
+                            Text(r.urgence).monospacedDigit()
+                        }
+                    }
+                }
+                if !r.courriel.isEmpty, let u = URL(string: "mailto:\(r.courriel)") {
+                    Link(destination: u) { Label(r.courriel, systemImage: "envelope") }
+                }
+                if !r.site.isEmpty, let u = URL(string: r.site) {
+                    Link(destination: u) { Label("Site internet", systemImage: "safari") }
+                }
+            }
+            Section {
+                Text("Source : ministère de l'Europe et des Affaires étrangères, fiches Conseils aux voyageurs consultées le 29/11/2026. Vérifiez les horaires sur le site avant de vous déplacer.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle(r.type == "ambassade" ? "Ambassade" : "Consulat")
     }
 }

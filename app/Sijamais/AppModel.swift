@@ -34,6 +34,8 @@ final class AppModel {
     let enfants: EspaceEnfants?
     /// Mode Voyage : numéros par pays, phrases, liste de départ.
     let voyage: Voyage?
+    /// Ambassades et consulats de France (mode Voyage).
+    let ambassades: Ambassades?
     /// Abonnement premium (StoreKit 2).
     let abonnement: Abonnement
     /// Cartes hors ligne de toute la France (téléchargement par département).
@@ -90,6 +92,7 @@ final class AppModel {
         planFamilial = PlanFamilial.integre
         enfants = EspaceEnfants.integre
         voyage = Voyage.integre
+        ambassades = Ambassades.integre
         abonnement = Abonnement()
         cartes = GestionCartes()
         avalanche = BulletinsAvalanche(adresseCartes: CartesFrance.integre?.adresseBase)
