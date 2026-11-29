@@ -26,6 +26,8 @@ public struct Voyage: Decodable, Sendable {
         public let service: String
         public let numero: String
         public let verifie: Bool
+        /// Numéro à composer (sans espaces), pour le lien d'appel.
+        public var telephone: String { numero.filter { $0.isNumber || $0 == "+" } }
     }
 
     public struct Pays: Decodable, Sendable, Hashable, Identifiable {

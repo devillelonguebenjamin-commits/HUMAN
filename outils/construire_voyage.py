@@ -4,8 +4,8 @@
 Écrit contenus/voyage/voyage_v1.json et sa copie dans les ressources du cœur (SijamaisCore).
 Statut des données :
 - 112 dans les 27 pays de l'Union européenne : règle européenne (code des communications électroniques, art. 109).
-- Numéros nationaux hors UE : [MEMOIRE], « verifie: false », à contrôler un par un sur la fiche
-  Conseils aux voyageurs du pays (diplomatie.gouv.fr) avant publication. L'application l'affiche.
+- Numéros nationaux : vérifiés le 29/11/2026 sur les fiches Conseils aux voyageurs (diplomatie.gouv.fr) ;
+  ceux que la fiche ne cite pas restent « verifie: false » et l'application affiche « À confirmer ».
 - Traductions : rédigées par l'assistant, « relu: false » tant qu'un locuteur natif ne les a pas relues.
 """
 import json
@@ -114,51 +114,57 @@ UE = {"DE": "Allemagne", "AT": "Autriche", "BE": "Belgique", "BG": "Bulgarie", "
       "RO": "Roumanie", "SK": "Slovaquie", "SI": "Slovénie", "SE": "Suède"}
 LANGUE_PAYS = {"DE": "de", "AT": "de", "BE": "nl", "CY": "el", "HR": "hr", "ES": "es", "GR": "el", "IE": "en", "IT": "it", "MT": "en",
                "NL": "nl", "PT": "pt"}
-# Compléments utiles dans l'UE [MEMOIRE]
-COMPLEMENTS_UE = {"GR": [("Police touristique", "1571")], "ES": [("Police nationale", "091")]}
+# Compléments dans l'UE (vérifiés sur diplomatie.gouv.fr le 29/11/2026, sauf mention)
+COMPLEMENTS_UE = {"GR": [("Police", "100", True), ("SAMU", "166", True), ("Pompiers", "199", True), ("Police touristique", "1571", False)],
+                  "ES": [("Police nationale", "091", True), ("Garde civile", "062", True)]}
 
-# Hors UE : (code, nom, zone, langue, [(service, numéro)]) [MEMOIRE], à vérifier.
+# Hors UE : (code, nom, zone, langue, [(service, numéro, vérifié)]).
+# Vérifié = présent sur la fiche Conseils aux voyageurs du pays (diplomatie.gouv.fr), consultée le 29/11/2026.
+# Non vérifié = [MEMOIRE], affiché « À confirmer ».
+V, N = True, False
 HORS_UE = [
-    ("GB", "Royaume-Uni", "Europe", "en", [("Toutes urgences", "999"), ("Toutes urgences (aussi)", "112")]),
-    ("CH", "Suisse", "Europe", "de", [("Urgences", "112"), ("Police", "117"), ("Ambulance", "144"), ("Pompiers", "118"), ("Hélicoptère de sauvetage (Rega)", "1414")]),
-    ("NO", "Norvège", "Europe", "en", [("Police", "112"), ("Ambulance", "113"), ("Pompiers", "110")]),
-    ("IS", "Islande", "Europe", "en", [("Toutes urgences", "112")]),
-    ("AD", "Andorre", "Europe", "es", [("Urgences", "112"), ("Police", "110"), ("Ambulance et pompiers", "118")]),
-    ("MC", "Monaco", "Europe", None, [("Urgences", "112"), ("Police", "17"), ("Pompiers et secours", "18")]),
-    ("TR", "Turquie", "Europe", "tr", [("Toutes urgences", "112")]),
-    ("MA", "Maroc", "Afrique", "ar", [("Police (en ville)", "19"), ("Gendarmerie (hors ville)", "177"), ("Pompiers et ambulance", "15")]),
-    ("TN", "Tunisie", "Afrique", "ar", [("Police", "197"), ("SAMU", "190"), ("Protection civile", "198")]),
-    ("DZ", "Algérie", "Afrique", "ar", [("Police", "17"), ("Protection civile", "14"), ("Gendarmerie", "1055")]),
-    ("EG", "Égypte", "Afrique", "ar", [("Police", "122"), ("Ambulance", "123"), ("Pompiers", "180"), ("Police touristique", "126")]),
-    ("SN", "Sénégal", "Afrique", None, [("Police", "17"), ("Pompiers", "18"), ("SAMU", "1515")]),
-    ("CI", "Côte d'Ivoire", "Afrique", None, [("Police", "111"), ("Pompiers", "180"), ("SAMU", "185")]),
-    ("MU", "Maurice", "Afrique", "en", [("Police", "999"), ("SAMU", "114"), ("Pompiers", "115")]),
-    ("MG", "Madagascar", "Afrique", None, [("Police", "117"), ("Pompiers", "118")]),
-    ("CV", "Cap-Vert", "Afrique", "pt", [("Police", "132"), ("Ambulance", "130"), ("Pompiers", "131")]),
-    ("ZA", "Afrique du Sud", "Afrique", "en", [("Police", "10111"), ("Ambulance", "10177"), ("Depuis un mobile", "112")]),
-    ("US", "États-Unis", "Amériques", "en", [("Toutes urgences", "911")]),
-    ("CA", "Canada", "Amériques", "en", [("Toutes urgences", "911")]),
-    ("MX", "Mexique", "Amériques", "es", [("Toutes urgences", "911")]),
-    ("CU", "Cuba", "Amériques", "es", [("Police", "106"), ("Ambulance", "104"), ("Pompiers", "105")]),
-    ("DO", "République dominicaine", "Amériques", "es", [("Toutes urgences", "911")]),
-    ("BR", "Brésil", "Amériques", "pt", [("Police", "190"), ("SAMU", "192"), ("Pompiers", "193")]),
-    ("AR", "Argentine", "Amériques", "es", [("Police", "911"), ("Ambulance", "107"), ("Pompiers", "100")]),
-    ("CL", "Chili", "Amériques", "es", [("Police", "133"), ("Ambulance", "131"), ("Pompiers", "132")]),
-    ("PE", "Pérou", "Amériques", "es", [("Police", "105"), ("Ambulance (SAMU)", "106"), ("Pompiers", "116")]),
-    ("IL", "Israël", "Asie", "en", [("Police", "100"), ("Ambulance", "101"), ("Pompiers", "102")]),
-    ("AE", "Émirats arabes unis", "Asie", "ar", [("Police", "999"), ("Ambulance", "998"), ("Pompiers", "997")]),
-    ("IN", "Inde", "Asie", "en", [("Toutes urgences", "112"), ("Ambulance", "108")]),
-    ("LK", "Sri Lanka", "Asie", "en", [("Police", "119"), ("Ambulance", "1990")]),
-    ("TH", "Thaïlande", "Asie", "en", [("Police", "191"), ("Ambulance", "1669"), ("Pompiers", "199"), ("Police touristique", "1155")]),
-    ("VN", "Viêt Nam", "Asie", "en", [("Police", "113"), ("Pompiers", "114"), ("Ambulance", "115")]),
-    ("KH", "Cambodge", "Asie", "en", [("Police", "117"), ("Pompiers", "118"), ("Ambulance", "119")]),
-    ("ID", "Indonésie", "Asie", "en", [("Toutes urgences", "112"), ("Police", "110"), ("Ambulance", "118")]),
-    ("PH", "Philippines", "Asie", "en", [("Toutes urgences", "911")]),
-    ("CN", "Chine", "Asie", None, [("Police", "110"), ("Ambulance", "120"), ("Pompiers", "119")]),
-    ("JP", "Japon", "Asie", "en", [("Police", "110"), ("Ambulance et pompiers", "119")]),
-    ("KR", "Corée du Sud", "Asie", "en", [("Police", "112"), ("Ambulance et pompiers", "119")]),
-    ("AU", "Australie", "Océanie", "en", [("Toutes urgences", "000"), ("Depuis un mobile (aussi)", "112")]),
-    ("NZ", "Nouvelle-Zélande", "Océanie", "en", [("Toutes urgences", "111")]),
+    ("GB", "Royaume-Uni", "Europe", "en", [("Secours", "999", V), ("Secours (aussi)", "112", V)]),
+    ("CH", "Suisse", "Europe", "de", [("Police", "117", V), ("Ambulance", "144", V), ("Pompiers", "118", V), ("Hélicoptère de sauvetage (Rega)", "1414", V),
+                                      ("Intoxication", "145", V), ("Numéro européen d'urgence", "112", N)]),
+    ("NO", "Norvège", "Europe", "en", [("Police", "112", V), ("Ambulance, urgence médicale", "113", V), ("Pompiers", "110", V)]),
+    ("IS", "Islande", "Europe", "en", [("Toutes urgences", "112", V)]),
+    ("AD", "Andorre", "Europe", "es", [("Police", "110", V), ("Urgences médicales", "116", V), ("Pompiers", "118", V), ("Numéro européen d'urgence", "112", N)]),
+    ("MC", "Monaco", "Europe", None, [("Police secours", "17", V), ("Pompiers", "18", V), ("Médecins et pharmacies de garde", "141", V), ("Numéro européen d'urgence", "112", N)]),
+    ("TR", "Turquie", "Europe", "tr", [("Urgences, ambulance", "112", V), ("Police secours", "155", V), ("Pompiers", "110", V), ("Gendarmerie (zone rurale)", "156", V)]),
+    ("MA", "Maroc", "Afrique", "ar", [("Police secours (en ville)", "19", V), ("Gendarmerie royale (hors agglomération)", "177", V), ("Pompiers", "15", V)]),
+    ("TN", "Tunisie", "Afrique", "ar", [("Police secours", "197", V), ("SAMU", "190", V), ("Protection civile", "198", V)]),
+    ("DZ", "Algérie", "Afrique", "ar", [("Police", "17", N), ("Protection civile", "14", N), ("Gendarmerie", "1055", N)]),
+    ("EG", "Égypte", "Afrique", "ar", [("Police touristique", "126", V), ("Police", "122", N), ("Ambulance", "123", N), ("Pompiers", "180", N)]),
+    ("SN", "Sénégal", "Afrique", None, [("Police et gendarmerie", "17", V), ("Pompiers", "18", V), ("SAMU", "1515", N)]),
+    ("CI", "Côte d'Ivoire", "Afrique", None, [("SAMU, réanimation (Abidjan)", "185", V), ("Police", "111", N), ("Pompiers", "180", N)]),
+    ("MU", "Maurice", "Afrique", "en", [("Police", "999", V), ("Police (aussi)", "112", V), ("SAMU", "114", V), ("Pompiers", "115", V), ("Pompiers (aussi)", "995", V)]),
+    ("MG", "Madagascar", "Afrique", None, [("Police", "17", V), ("Pompiers (depuis un mobile)", "118", V), ("Gendarmerie", "119", V)]),
+    ("CV", "Cap-Vert", "Afrique", "pt", [("Police", "132", V), ("Hôpital", "130", V), ("Pompiers", "131", V)]),
+    ("ZA", "Afrique du Sud", "Afrique", "en", [("Toutes urgences (depuis un mobile)", "112", V), ("Police secours", "10111", V), ("Ambulance", "10177", V)]),
+    ("US", "États-Unis", "Amériques", "en", [("Toutes urgences", "911", V)]),
+    ("CA", "Canada", "Amériques", "en", [("Toutes urgences", "911", V)]),
+    ("MX", "Mexique", "Amériques", "es", [("Toutes urgences", "911", V)]),
+    ("CU", "Cuba", "Amériques", "es", [("Police", "106", V), ("Pompiers", "105", V), ("Ambulance", "104", N)]),
+    ("DO", "République dominicaine", "Amériques", "es", [("Toutes urgences", "911", V)]),
+    ("BR", "Brésil", "Amériques", "pt", [("Police", "190", V), ("Ambulance (SAMU)", "192", V), ("Pompiers", "193", V)]),
+    ("AR", "Argentine", "Amériques", "es", [("Police", "911", V), ("Pompiers", "100", V), ("Ambulance", "107", N)]),
+    ("CL", "Chili", "Amériques", "es", [("Police", "133", V), ("Pompiers", "132", V), ("Ambulance", "131", N)]),
+    ("PE", "Pérou", "Amériques", "es", [("Police", "105", N), ("Ambulance (SAMU)", "106", N), ("Pompiers", "116", N)]),
+    ("IL", "Israël", "Asie", "en", [("Police", "100", V), ("Ambulance", "101", V), ("Pompiers", "102", V)]),
+    ("AE", "Émirats arabes unis", "Asie", "ar", [("Police et urgences médicales", "999", V), ("Ambulance", "998", N), ("Pompiers", "997", N)]),
+    ("IN", "Inde", "Asie", "en", [("Toutes urgences", "112", V), ("Ambulance", "108", N)]),
+    ("LK", "Sri Lanka", "Asie", "en", [("Ambulance (hôpital général de Colombo, gratuit)", "+94 11 2691 111", V), ("Police touristique", "+94 112 433 342", V),
+                                       ("Ambulance privée (payante)", "+94 1990", V), ("Police", "119", N)]),
+    ("TH", "Thaïlande", "Asie", "en", [("Police touristique", "1155", V), ("Police", "191", N), ("Ambulance", "1669", N), ("Pompiers", "199", N)]),
+    ("VN", "Viêt Nam", "Asie", "en", [("Police", "113", V), ("Pompiers", "114", V), ("Urgences médicales", "115", V)]),
+    ("KH", "Cambodge", "Asie", "en", [("Police", "117", V), ("Police (aussi)", "118", V), ("SAMU", "119", V)]),
+    ("ID", "Indonésie", "Asie", "en", [("Police à Bali", "911", V), ("Toutes urgences", "112", N), ("Police", "110", N), ("Ambulance", "118", N)]),
+    ("PH", "Philippines", "Asie", "en", [("Police", "911", V)]),
+    ("CN", "Chine", "Asie", None, [("Police", "110", V), ("Urgences", "120", V), ("Hong Kong et Macao : urgences", "999", V), ("Pompiers", "119", N)]),
+    ("JP", "Japon", "Asie", "en", [("Police", "110", V), ("Ambulance et pompiers", "119", V)]),
+    ("KR", "Corée du Sud", "Asie", "en", [("Police", "112", V), ("Ambulance et pompiers", "119", V)]),
+    ("AU", "Australie", "Océanie", "en", [("Toutes urgences", "000", V), ("Depuis un mobile (aussi)", "112", N)]),
+    ("NZ", "Nouvelle-Zélande", "Océanie", "en", [("Urgences vitales", "111", V)]),
 ]
 
 DEPART = [
@@ -185,11 +191,12 @@ def main() -> None:
     for code, nom in sorted(UE.items(), key=lambda x: x[1]):
         pays.append({"code": code, "nom": nom, "zone": "Union européenne", "langue": LANGUE_PAYS.get(code),
                      "numeros": [{"service": "Toutes urgences", "numero": "112", "verifie": True}] +
-                                [{"service": s, "numero": n, "verifie": False} for s, n in COMPLEMENTS_UE.get(code, [])],
+                                [{"service": s, "numero": n, "verifie": v} for s, n, v in COMPLEMENTS_UE.get(code, [])],
                      "source": "112 : numéro d'urgence européen, valable dans toute l'Union"})
     for code, nom, zone, langue, nums in HORS_UE:
         pays.append({"code": code, "nom": nom, "zone": zone, "langue": langue,
-                     "numeros": [{"service": s, "numero": n, "verifie": False} for s, n in nums], "source": "À vérifier sur diplomatie.gouv.fr"})
+                     "numeros": [{"service": s, "numero": n, "verifie": v} for s, n, v in nums],
+                     "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"})
     contenu = {
         "version": "1.0", "date": "2026-11-28",
         "avertissement": "Numéros marqués « à confirmer » : vérifiez sur la fiche Conseils aux voyageurs du pays avant de partir.",

@@ -71,7 +71,7 @@ private struct NumerosPays: View {
     var body: some View {
         Section {
             ForEach(pays.numeros, id: \.self) { n in
-                if let u = URL(string: "tel:\(n.numero)") {
+                if let u = URL(string: "tel:\(n.telephone)") {
                     Link(destination: u) {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {

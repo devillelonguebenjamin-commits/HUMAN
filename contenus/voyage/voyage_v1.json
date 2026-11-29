@@ -414,22 +414,22 @@
    "langue": "en",
    "numeros": [
     {
-     "service": "Police",
+     "service": "Toutes urgences (depuis un mobile)",
+     "numero": "112",
+     "verifie": true
+    },
+    {
+     "service": "Police secours",
      "numero": "10111",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Ambulance",
      "numero": "10177",
-     "verifie": false
-    },
-    {
-     "service": "Depuis un mobile",
-     "numero": "112",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "DZ",
@@ -453,7 +453,7 @@
      "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "DE",
@@ -476,22 +476,27 @@
    "langue": "es",
    "numeros": [
     {
-     "service": "Urgences",
-     "numero": "112",
-     "verifie": false
-    },
-    {
      "service": "Police",
      "numero": "110",
-     "verifie": false
+     "verifie": true
     },
     {
-     "service": "Ambulance et pompiers",
+     "service": "Urgences médicales",
+     "numero": "116",
+     "verifie": true
+    },
+    {
+     "service": "Pompiers",
      "numero": "118",
+     "verifie": true
+    },
+    {
+     "service": "Numéro européen d'urgence",
+     "numero": "112",
      "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "AR",
@@ -502,20 +507,20 @@
     {
      "service": "Police",
      "numero": "911",
-     "verifie": false
+     "verifie": true
+    },
+    {
+     "service": "Pompiers",
+     "numero": "100",
+     "verifie": true
     },
     {
      "service": "Ambulance",
      "numero": "107",
      "verifie": false
-    },
-    {
-     "service": "Pompiers",
-     "numero": "100",
-     "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "AU",
@@ -526,7 +531,7 @@
     {
      "service": "Toutes urgences",
      "numero": "000",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Depuis un mobile (aussi)",
@@ -534,7 +539,7 @@
      "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "AT",
@@ -573,20 +578,20 @@
     {
      "service": "Police",
      "numero": "190",
-     "verifie": false
+     "verifie": true
     },
     {
-     "service": "SAMU",
+     "service": "Ambulance (SAMU)",
      "numero": "192",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Pompiers",
      "numero": "193",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "BG",
@@ -611,20 +616,20 @@
     {
      "service": "Police",
      "numero": "117",
-     "verifie": false
+     "verifie": true
     },
     {
-     "service": "Pompiers",
+     "service": "Police (aussi)",
      "numero": "118",
-     "verifie": false
+     "verifie": true
     },
     {
-     "service": "Ambulance",
+     "service": "SAMU",
      "numero": "119",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "CA",
@@ -635,10 +640,10 @@
     {
      "service": "Toutes urgences",
      "numero": "911",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "CV",
@@ -649,20 +654,20 @@
     {
      "service": "Police",
      "numero": "132",
-     "verifie": false
+     "verifie": true
     },
     {
-     "service": "Ambulance",
+     "service": "Hôpital",
      "numero": "130",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Pompiers",
      "numero": "131",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "CL",
@@ -673,20 +678,20 @@
     {
      "service": "Police",
      "numero": "133",
-     "verifie": false
+     "verifie": true
+    },
+    {
+     "service": "Pompiers",
+     "numero": "132",
+     "verifie": true
     },
     {
      "service": "Ambulance",
      "numero": "131",
      "verifie": false
-    },
-    {
-     "service": "Pompiers",
-     "numero": "132",
-     "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "CN",
@@ -697,12 +702,17 @@
     {
      "service": "Police",
      "numero": "110",
-     "verifie": false
+     "verifie": true
     },
     {
-     "service": "Ambulance",
+     "service": "Urgences",
      "numero": "120",
-     "verifie": false
+     "verifie": true
+    },
+    {
+     "service": "Hong Kong et Macao : urgences",
+     "numero": "999",
+     "verifie": true
     },
     {
      "service": "Pompiers",
@@ -710,7 +720,7 @@
      "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "CY",
@@ -735,15 +745,15 @@
     {
      "service": "Police",
      "numero": "112",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Ambulance et pompiers",
      "numero": "119",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "HR",
@@ -768,20 +778,20 @@
     {
      "service": "Police",
      "numero": "106",
-     "verifie": false
+     "verifie": true
+    },
+    {
+     "service": "Pompiers",
+     "numero": "105",
+     "verifie": true
     },
     {
      "service": "Ambulance",
      "numero": "104",
      "verifie": false
-    },
-    {
-     "service": "Pompiers",
-     "numero": "105",
-     "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "CI",
@@ -789,6 +799,11 @@
    "zone": "Afrique",
    "langue": null,
    "numeros": [
+    {
+     "service": "SAMU, réanimation (Abidjan)",
+     "numero": "185",
+     "verifie": true
+    },
     {
      "service": "Police",
      "numero": "111",
@@ -798,14 +813,9 @@
      "service": "Pompiers",
      "numero": "180",
      "verifie": false
-    },
-    {
-     "service": "SAMU",
-     "numero": "185",
-     "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "DK",
@@ -835,7 +845,12 @@
     {
      "service": "Police nationale",
      "numero": "091",
-     "verifie": false
+     "verifie": true
+    },
+    {
+     "service": "Garde civile",
+     "numero": "062",
+     "verifie": true
     }
    ],
    "source": "112 : numéro d'urgence européen, valable dans toute l'Union"
@@ -880,6 +895,21 @@
      "verifie": true
     },
     {
+     "service": "Police",
+     "numero": "100",
+     "verifie": true
+    },
+    {
+     "service": "SAMU",
+     "numero": "166",
+     "verifie": true
+    },
+    {
+     "service": "Pompiers",
+     "numero": "199",
+     "verifie": true
+    },
+    {
      "service": "Police touristique",
      "numero": "1571",
      "verifie": false
@@ -910,7 +940,7 @@
     {
      "service": "Toutes urgences",
      "numero": "112",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Ambulance",
@@ -918,7 +948,7 @@
      "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "ID",
@@ -926,6 +956,11 @@
    "zone": "Asie",
    "langue": "en",
    "numeros": [
+    {
+     "service": "Police à Bali",
+     "numero": "911",
+     "verifie": true
+    },
     {
      "service": "Toutes urgences",
      "numero": "112",
@@ -942,7 +977,7 @@
      "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "IE",
@@ -967,10 +1002,10 @@
     {
      "service": "Toutes urgences",
      "numero": "112",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "IL",
@@ -981,20 +1016,20 @@
     {
      "service": "Police",
      "numero": "100",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Ambulance",
      "numero": "101",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Pompiers",
      "numero": "102",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "IT",
@@ -1019,15 +1054,15 @@
     {
      "service": "Police",
      "numero": "110",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Ambulance et pompiers",
      "numero": "119",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "LV",
@@ -1079,16 +1114,21 @@
    "numeros": [
     {
      "service": "Police",
-     "numero": "117",
-     "verifie": false
+     "numero": "17",
+     "verifie": true
     },
     {
-     "service": "Pompiers",
+     "service": "Pompiers (depuis un mobile)",
      "numero": "118",
-     "verifie": false
+     "verifie": true
+    },
+    {
+     "service": "Gendarmerie",
+     "numero": "119",
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "MT",
@@ -1111,22 +1151,22 @@
    "langue": "ar",
    "numeros": [
     {
-     "service": "Police (en ville)",
+     "service": "Police secours (en ville)",
      "numero": "19",
-     "verifie": false
+     "verifie": true
     },
     {
-     "service": "Gendarmerie (hors ville)",
+     "service": "Gendarmerie royale (hors agglomération)",
      "numero": "177",
-     "verifie": false
+     "verifie": true
     },
     {
-     "service": "Pompiers et ambulance",
+     "service": "Pompiers",
      "numero": "15",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "MU",
@@ -1137,20 +1177,30 @@
     {
      "service": "Police",
      "numero": "999",
-     "verifie": false
+     "verifie": true
+    },
+    {
+     "service": "Police (aussi)",
+     "numero": "112",
+     "verifie": true
     },
     {
      "service": "SAMU",
      "numero": "114",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Pompiers",
      "numero": "115",
-     "verifie": false
+     "verifie": true
+    },
+    {
+     "service": "Pompiers (aussi)",
+     "numero": "995",
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "MX",
@@ -1161,10 +1211,10 @@
     {
      "service": "Toutes urgences",
      "numero": "911",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "MC",
@@ -1173,22 +1223,27 @@
    "langue": null,
    "numeros": [
     {
-     "service": "Urgences",
-     "numero": "112",
-     "verifie": false
-    },
-    {
-     "service": "Police",
+     "service": "Police secours",
      "numero": "17",
-     "verifie": false
+     "verifie": true
     },
     {
-     "service": "Pompiers et secours",
+     "service": "Pompiers",
      "numero": "18",
+     "verifie": true
+    },
+    {
+     "service": "Médecins et pharmacies de garde",
+     "numero": "141",
+     "verifie": true
+    },
+    {
+     "service": "Numéro européen d'urgence",
+     "numero": "112",
      "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "NO",
@@ -1199,20 +1254,20 @@
     {
      "service": "Police",
      "numero": "112",
-     "verifie": false
+     "verifie": true
     },
     {
-     "service": "Ambulance",
+     "service": "Ambulance, urgence médicale",
      "numero": "113",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Pompiers",
      "numero": "110",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "NZ",
@@ -1221,12 +1276,12 @@
    "langue": "en",
    "numeros": [
     {
-     "service": "Toutes urgences",
+     "service": "Urgences vitales",
      "numero": "111",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "NL",
@@ -1249,12 +1304,12 @@
    "langue": "en",
    "numeros": [
     {
-     "service": "Toutes urgences",
+     "service": "Police",
      "numero": "911",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "PL",
@@ -1306,7 +1361,7 @@
      "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "RO",
@@ -1329,17 +1384,17 @@
    "langue": "en",
    "numeros": [
     {
-     "service": "Toutes urgences",
+     "service": "Secours",
      "numero": "999",
-     "verifie": false
+     "verifie": true
     },
     {
-     "service": "Toutes urgences (aussi)",
+     "service": "Secours (aussi)",
      "numero": "112",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "DO",
@@ -1350,10 +1405,10 @@
     {
      "service": "Toutes urgences",
      "numero": "911",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "SK",
@@ -1390,17 +1445,27 @@
    "langue": "en",
    "numeros": [
     {
+     "service": "Ambulance (hôpital général de Colombo, gratuit)",
+     "numero": "+94 11 2691 111",
+     "verifie": true
+    },
+    {
+     "service": "Police touristique",
+     "numero": "+94 112 433 342",
+     "verifie": true
+    },
+    {
+     "service": "Ambulance privée (payante)",
+     "numero": "+94 1990",
+     "verifie": true
+    },
+    {
      "service": "Police",
      "numero": "119",
      "verifie": false
-    },
-    {
-     "service": "Ambulance",
-     "numero": "1990",
-     "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "CH",
@@ -1409,32 +1474,37 @@
    "langue": "de",
    "numeros": [
     {
-     "service": "Urgences",
-     "numero": "112",
-     "verifie": false
-    },
-    {
      "service": "Police",
      "numero": "117",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Ambulance",
      "numero": "144",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Pompiers",
      "numero": "118",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Hélicoptère de sauvetage (Rega)",
      "numero": "1414",
+     "verifie": true
+    },
+    {
+     "service": "Intoxication",
+     "numero": "145",
+     "verifie": true
+    },
+    {
+     "service": "Numéro européen d'urgence",
+     "numero": "112",
      "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "SE",
@@ -1457,14 +1527,14 @@
    "langue": null,
    "numeros": [
     {
-     "service": "Police",
+     "service": "Police et gendarmerie",
      "numero": "17",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Pompiers",
      "numero": "18",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "SAMU",
@@ -1472,7 +1542,7 @@
      "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "CZ",
@@ -1495,6 +1565,11 @@
    "langue": "en",
    "numeros": [
     {
+     "service": "Police touristique",
+     "numero": "1155",
+     "verifie": true
+    },
+    {
      "service": "Police",
      "numero": "191",
      "verifie": false
@@ -1508,14 +1583,9 @@
      "service": "Pompiers",
      "numero": "199",
      "verifie": false
-    },
-    {
-     "service": "Police touristique",
-     "numero": "1155",
-     "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "TN",
@@ -1524,22 +1594,22 @@
    "langue": "ar",
    "numeros": [
     {
-     "service": "Police",
+     "service": "Police secours",
      "numero": "197",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "SAMU",
      "numero": "190",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Protection civile",
      "numero": "198",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "TR",
@@ -1548,12 +1618,27 @@
    "langue": "tr",
    "numeros": [
     {
-     "service": "Toutes urgences",
+     "service": "Urgences, ambulance",
      "numero": "112",
-     "verifie": false
+     "verifie": true
+    },
+    {
+     "service": "Police secours",
+     "numero": "155",
+     "verifie": true
+    },
+    {
+     "service": "Pompiers",
+     "numero": "110",
+     "verifie": true
+    },
+    {
+     "service": "Gendarmerie (zone rurale)",
+     "numero": "156",
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "VN",
@@ -1564,20 +1649,20 @@
     {
      "service": "Police",
      "numero": "113",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Pompiers",
      "numero": "114",
-     "verifie": false
+     "verifie": true
     },
     {
-     "service": "Ambulance",
+     "service": "Urgences médicales",
      "numero": "115",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "EG",
@@ -1585,6 +1670,11 @@
    "zone": "Afrique",
    "langue": "ar",
    "numeros": [
+    {
+     "service": "Police touristique",
+     "numero": "126",
+     "verifie": true
+    },
     {
      "service": "Police",
      "numero": "122",
@@ -1599,14 +1689,9 @@
      "service": "Pompiers",
      "numero": "180",
      "verifie": false
-    },
-    {
-     "service": "Police touristique",
-     "numero": "126",
-     "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "AE",
@@ -1615,9 +1700,9 @@
    "langue": "ar",
    "numeros": [
     {
-     "service": "Police",
+     "service": "Police et urgences médicales",
      "numero": "999",
-     "verifie": false
+     "verifie": true
     },
     {
      "service": "Ambulance",
@@ -1630,7 +1715,7 @@
      "verifie": false
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   },
   {
    "code": "US",
@@ -1641,10 +1726,10 @@
     {
      "service": "Toutes urgences",
      "numero": "911",
-     "verifie": false
+     "verifie": true
     }
    ],
-   "source": "À vérifier sur diplomatie.gouv.fr"
+   "source": "Conseils aux voyageurs, diplomatie.gouv.fr, consulté le 29/11/2026"
   }
  ],
  "depart": [

@@ -671,3 +671,24 @@ Pendant le dépôt des cartes sur R2 (environ 5 heures chez Benjamin).
 - Les traductions sont les miennes : relecture native obligatoire.
 
 **À faire par Benjamin.** Lancer `xcodegen` (nouveaux fichiers, Face ID), compiler, essayer le mode Voyage ; trouver des relecteurs natifs (famille, amis, collègues) pour les 10 langues.
+
+## 2026-11-29 : numéros d'urgence du mode Voyage vérifiés
+
+**Retour de Benjamin.** Le mode Voyage fonctionne. Le contenu ne s'affichait pas à cause du cache d'Xcode : Clean Build Folder (Maj + Cmd + K) a réglé le problème.
+
+**Vérifié ce jour** sur les fiches Conseils aux voyageurs (diplomatie.gouv.fr, rubriques contacts utiles, sécurité, informations utiles et santé) :
+- 115 numéros sur 146 confirmés ;
+- 47 pays sur 66 entièrement confirmés.
+
+**Corrections.**
+- Madagascar : la police est le 17, pas le 117 (erreur de mémoire).
+- Andorre : urgences médicales au 116.
+- Turquie : police 155, gendarmerie 156.
+- Maurice : pompiers 995 ou 115.
+- Grèce : police 100, SAMU 166, pompiers 199.
+- Espagne : Garde civile 062.
+- Sri Lanka : numéros longs de la fiche (ambulance gratuite de l'hôpital général de Colombo).
+
+**Reste à confirmer.** 31 numéros que les fiches ne citent pas. Exemples : police, ambulance et pompiers en Thaïlande (la fiche ne donne que la police touristique, 1155) ; aucun numéro pour l'Algérie et le Pérou.
+
+**Outil.** `outils/verifier_numeros_voyage.py` refait la vérification. À relancer avant chaque version publique.

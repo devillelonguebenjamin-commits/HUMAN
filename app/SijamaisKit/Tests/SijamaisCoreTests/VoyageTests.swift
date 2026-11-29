@@ -13,7 +13,7 @@ final class VoyageTests: XCTestCase {
             XCTAssertFalse(p.numeros.isEmpty, p.nom)
             XCTAssertTrue(Voyage.zones.contains(p.zone), p.nom)
             if let l = p.langue { XCTAssertNotNil(v.langue(l), p.nom) }
-            for n in p.numeros { XCTAssertTrue(n.numero.allSatisfy(\.isNumber), "\(p.nom) \(n.numero)") }
+            for n in p.numeros { XCTAssertTrue(n.numero.allSatisfy { $0.isNumber || $0 == "+" || $0 == " " }, "\(p.nom) \(n.numero)") }
         }
         let texte = String(decoding: try JSONSerialization.data(withJSONObject: ["x": v.phrases.map(\.fr)]), as: UTF8.self)
         XCTAssertFalse(texte.contains("\u{2014}") || texte.contains("\u{2013}"))
@@ -23,9 +23,12 @@ final class VoyageTests: XCTestCase {
         let v = try XCTUnwrap(Voyage.integre)
         let es = try XCTUnwrap(v.pays("ES"))
         XCTAssertEqual(es.principal, .init(service: "Toutes urgences", numero: "112", verifie: true))
-        XCTAssertFalse(es.toutVerifie, "le 091 reste à vérifier")
+        XCTAssertTrue(es.toutVerifie)
         XCTAssertTrue(try XCTUnwrap(v.pays("IT")).toutVerifie)
-        XCTAssertFalse(try XCTUnwrap(v.pays("TH")).toutVerifie, "numéros hors UE : à confirmer")
+        XCTAssertFalse(try XCTUnwrap(v.pays("TH")).toutVerifie, "191, 1669 et 199 ne sont pas cités par la fiche")
+        XCTAssertEqual(try XCTUnwrap(v.pays("MG")).principal?.numero, "17", "police de Madagascar : 17 (fiche du 29/11/2026)")
+        XCTAssertTrue(try XCTUnwrap(v.pays("TH")).principal?.verifie == true, "le premier numéro affiché est un numéro vérifié")
+        XCTAssertEqual(try XCTUnwrap(v.pays("LK")).numeros.first?.telephone, "+94112691111")
         XCTAssertEqual(try XCTUnwrap(v.pays("IT")).drapeau, "🇮🇹")
         XCTAssertNil(v.pays("FR"), "la France n'est pas une destination de voyage")
     }
